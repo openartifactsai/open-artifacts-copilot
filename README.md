@@ -6,7 +6,21 @@ folders of files that open in one local page where you view, edit and comment: `
 
 ## Install
 
-With Node.js 22.18+ installed, add the [prebuilt plugin repository](https://github.com/openartifactsai/open-artifacts-copilot)
+Install the plugin that Open Artifacts carries, with one command or with Open Artifacts Desktop's
+**Agent plugins** in the sidebar (**Install**). It is the same version as your command line or Desktop, and nothing is
+downloaded:
+
+```bash
+open-artifacts agents install copilot
+```
+
+This is for GitHub Copilot CLI; it uses `copilot plugin marketplace add` and `copilot plugin install` for you, from a
+folder it keeps in `<home>/agent-plugins/`. Then start a new session or run `/restart`. `open-artifacts agents list`
+shows the installed version and whether it needs an update. Copilot in VS Code is not covered: install it from the
+repository as below. Node.js 22.18+ must be installed.
+
+Or install it from the plugin's repository with Copilot CLI's own commands. With Node.js 22.18+ installed, add the
+[prebuilt plugin repository](https://github.com/openartifactsai/open-artifacts-copilot)
 as a marketplace in Copilot CLI and install the plugin from it. Nothing is downloaded by hand:
 
 ```bash
@@ -23,6 +37,14 @@ and extract it to a permanent location. Add that folder as the marketplace inste
 try the plugin in one CLI session, run `copilot --plugin-dir "/path/to/open-artifacts-plugins/copilot"`.
 
 ## Upgrade
+
+From Open Artifacts (Copilot CLI): `open-artifacts agents update copilot` (or **Update** in Desktop's
+**Agent plugins** in the sidebar; `agents update --all` updates every app whose plugin is older), after you have updated
+Open Artifacts, then a new session or `/restart`. `agents uninstall copilot` removes it. If the plugin was installed
+from the repository, the ZIP or a checkout, Open Artifacts replaces it only after you agree: Desktop asks, and the
+command needs `--replace`.
+
+From the repository, with Copilot CLI's own command:
 
 ```bash
 copilot plugin update open-artifacts@open-artifacts
@@ -50,7 +72,8 @@ different folder, uninstall it in **Chat: Open Customizations** before installin
 
 Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
 itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](https://github.com/openartifactsai/open-artifacts/blob/main/plugins/README.md#switching-from-the-open-artifact-plugin)).
-To switch in Copilot CLI, remove the old plugin and its catalog, then follow [Install](#install):
+To switch in Copilot CLI, run `open-artifacts agents migrate copilot` (Desktop: **Migrate**), which removes the old
+plugin and installs the new one. By hand, remove the old plugin and its catalog, then follow [Install](#install):
 
 ```bash
 copilot plugin uninstall open-artifact@open-artifact
