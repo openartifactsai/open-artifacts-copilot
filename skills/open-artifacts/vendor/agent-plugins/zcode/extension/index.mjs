@@ -1040,6 +1040,8 @@ var SHOW_HEAD = `**Show it.** If the create result says \`open: "after_first_wri
    your app's built-in browser (its browser panel, tab, or browser subagent) by default whenever you have one: that is
    where the person is. Do not use \`ShowArtifact\` in place of the built-in browser (\`ShowArtifact\` only renders an
    inline card in the chat, does not open a browser tab, and can collapse or scroll out of view in multi-step builds).
+   In the GitHub Copilot desktop app, call \`ShowArtifact {url}\` when available for a read-only preview and give
+   \`view_url\` for editing and comments.
    When you have no built-in browser \u2014 use \`ShowArtifact {url}\` if your app visibly renders MCP Apps inline, or call
    \`Artifact {action: "open", url}\` once (if no preview opened visibly),`;
 var SHOW_CLI = `   which opens it in the computer's browser (with the command line, \`{{cli}} open <url> --browser\`).
